@@ -1,0 +1,1 @@
+"""CreatorID core package."""

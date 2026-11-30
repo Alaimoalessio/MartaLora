@@ -1,0 +1,11 @@
+.env
+.hf_cache/
+.face_models/
+.mpl_cache/
+__pycache__/
+*.pyc
+.DS_Store
+data/uploads_tmp/
+data/catalog_embeddings.npz
+cache_vision_llm.json
+.venv/

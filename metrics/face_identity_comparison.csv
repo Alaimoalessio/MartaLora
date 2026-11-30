@@ -1,0 +1,8 @@
+approach,centroid_inter_sim,loo_intra_mean,loo_cross_mean,loo_cross_max,loo_margin,loo_accuracy,loo_passed,cross_fp,silhouette_cosine
+Baseline HSV+HOG (Full-Frame),0.9528,0.905,0.9146,0.9538,-0.0096,0.4375,14/32,32/32,-0.0644
+CLIP ViT-B/32 (Full-Frame),0.8187,0.8081,0.7602,0.8411,0.0479,0.875,28/32,32/32,0.1245
+Old Fusion DINO+CLIP (Full-Frame),0.7427,0.6318,0.6354,0.7877,-0.0037,0.5312,17/32,18/32,0.0023
+MediaPipe 478 Tratti + Hair (29-D),0.788,0.809,0.7914,0.9047,0.0177,0.7188,23/32,32/32,0.0538
+ArcFace 512-D (2-Stage Crop),0.4243,0.5293,0.3874,0.5999,0.1419,0.9688,31/32,13/32,0.1323
+Face Identity 2-Stage + Gate (SoT),0.4679,0.5198,0.404,0.5914,0.1158,0.9062,29/32,13/32,0.1334
+Face Identity + Mean-Centering,-0.2468,0.2858,0.0793,0.1757,0.2065,0.9688,31/32,n/a,0.1334

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CreatorID — Comparatore Immagini AI & Subject Consistency Lab</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-pill">
+        <span class="badge-dot"></span>
+        Hackathon Finale • Deep Learning + Unsupervised + AI Generativa
+      </div>
+      <h1>CreatorID — Subject Consistency Lab</h1>
+      <p class="subtitle">
+        Comparatore Dual-Pipeline per Content Creator: routing automatico su <strong>Face Identity</strong>
+        (<strong>InsightFace ArcFace + MediaPipe 478 Landmark + Face-DINOv2</strong> con analisi tratti del viso e segni distintivi)
+        e su <strong>Object/Mascot</strong> (<strong>DINOv2 + CLIP</strong>), con spazio latente <strong>PCA 2D</strong> e <strong>Gemini Vision Critic</strong>.
+      </p>
+      <div class="team-strip">
+        Team: <strong>Amerigo Di Maria</strong> · <strong>Rubak Kannankara</strong> · <strong>Alessio Alaimo</strong> — ITS Digital Academy 2026/2027
+      </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="tabs-nav">
+      <button class="tab-btn active" data-tab="demoTab">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        Live Demo (1-vs-N & 1-vs-1)
+      </button>
+      <button class="tab-btn" data-tab="catalogTab">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        Catalogo Live (Upload Soggetti)
+      </button>
+      <button class="tab-btn" data-tab="metricsTab">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        Feature & Performance Analysis
+      </button>
+      <button class="tab-btn" data-tab="docTab">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        Contratto Hackathon & Guida Docente
+      </button>
+    </nav>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 1: LIVE DEMO (1-vs-N CATALOGO + 1-vs-1 COPPIA DIRETTA)             -->
+    <!-- ====================================================================== -->
+    <div id="demoTab" class="tab-pane active">
+      <div class="mode-bar">
+        <div class="mode-pills">
+          <button class="mode-pill active" id="modeCatalogBtn" data-mode="catalog">
+            🎯 Modalità 1-vs-N: Identifica nel Catalogo Creator
+          </button>
+          <button class="mode-pill" id="modePairBtn" data-mode="pair">
+            ⚖️ Modalità 1-vs-1: Confronto Diretto (Ref A vs Gen B)
+          </button>
+        </div>
+        <label class="llm-toggle" title="Invia entrambe le immagini a Gemini Vision API (Sfida Tecnologia Mai Vista)">
+          <input type="checkbox" id="visionLlmToggle" checked />
+          <span>✨ Gemini Vision Critic (Immagini nel Prompt)</span>
+        </label>
+      </div>
+
+      <!-- MODE A: 1-vs-N CATALOGO -->
+      <div id="catalogModeView" class="demo-grid">
+        <!-- Left Input Card -->
+        <div class="card">
+          <h2 class="card-title">
+            <span class="card-title-left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              Immagine AI Generata (Input Live)
+            </span>
+            <span style="font-size: 0.74rem; color: #38bdf8; font-family: var(--font-mono);">Auto-Routing: Face ID / Mascot</span>
+          </h2>
+
+          <!-- Soglia Open-Set Controller -->
+          <div class="threshold-box">
+            <div class="threshold-head">
+              <span style="font-weight: 600;">Soglia Rifiuto Open-Set (Drift / Sconosciuto):</span>
+              <span id="sogliaVal" class="threshold-badge">Auto (0.44 Volti / 0.62 Oggetti)</span>
+            </div>
+            <div class="threshold-slider-row">
+              <span style="font-size: 0.74rem; color: var(--text-muted); font-family: var(--font-mono);">0.00</span>
+              <input type="range" id="sogliaSlider" min="0.00" max="1.00" step="0.01" value="0.44" />
+              <span style="font-size: 0.74rem; color: var(--text-muted); font-family: var(--font-mono);">1.00</span>
+            </div>
+            <div class="threshold-footer">
+              <span id="sogliaDesc" style="font-size: 0.76rem; color: var(--text-muted);">
+                Modalità: <strong style="color: #38bdf8;">Auto-Routing</strong> • 0.44 Volti (Ritaglio Viso + Gate ArcFace ≥38%), 0.62 Oggetti
+              </span>
+              <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+                <button type="button" class="preset-btn active" data-val="auto">Auto</button>
+                <button type="button" class="preset-btn" data-val="0.44">0.44 Volti</button>
+                <button type="button" class="preset-btn" data-val="0.62">0.62 Oggetti</button>
+                <button type="button" class="preset-btn" data-val="0.72">0.72 Severo</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Upload Dropzone -->
+          <div class="dropzone" id="queryDropzone">
+            <input type="file" id="queryFileInput" accept="image/png,image/jpeg,image/webp,image/bmp" style="display: none;" />
+            <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <div class="dropzone-text">Trascina un'immagine generata qui, clicca o incolla (⌘V / Ctrl+V)</div>
+            <div class="dropzone-sub">PNG, JPG, WEBP • Analisi istantanea contro i centroidi del catalogo (live upload)</div>
+          </div>
+
+          <div class="preview-thumb-box" id="queryPreviewBox">
+            <img id="queryPreviewImg" src="" alt="Anteprima input" />
+            <div style="flex: 1; min-width: 0;">
+              <div id="queryPreviewName" style="font-weight: 700; font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></div>
+              <div id="queryPreviewMeta" style="font-size: 0.76rem; color: var(--text-muted);"></div>
+            </div>
+          </div>
+
+          <!-- Quick Test Pills from Eval Set & Red Team -->
+          <div class="samples-section">
+            <div class="samples-label">
+              <span>⚡ Test rapido Eval Set Held-Out (mai usati nei centroidi):</span>
+              <span id="evalCountTag" style="color: #38bdf8;"></span>
+            </div>
+            <div id="oodPillsContainer" class="pills-grid" style="margin-bottom: 0.65rem;"></div>
+            <div id="knownPillsContainer" class="pills-grid"></div>
+          </div>
+        </div>
+
+        <!-- Right Output Card -->
+        <div class="card">
+          <h2 class="card-title">
+            <span class="card-title-left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              Risultato Identificazione, Spiegabilità & Unsupervised
+            </span>
+            <span id="latencyBadge" style="font-size: 0.74rem; color: var(--text-dim); font-family: var(--font-mono);"></span>
+          </h2>
+
+          <div id="catalogResultArea">
+            <div class="result-placeholder">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 0.7rem; color: #38bdf8;">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <div style="font-weight: 600; color: #e2e8f0; margin-bottom: 0.3rem;">Pronto per l'analisi in diretta</div>
+              <div style="font-size: 0.85rem;">Carica qualsiasi immagine (anche nuova!), incolla uno screenshot con ⌘V oppure scegli un caso held-out a sinistra.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE B: 1-vs-1 DIRECT PAIR COMPARATOR -->
+      <div id="pairModeView" style="display: none;">
+        <div class="demo-grid">
+          <div class="card">
+            <h2 class="card-title">
+              <span class="card-title-left">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="8" height="16" rx="1"></rect>
+                  <rect x="14" y="4" width="8" height="16" rx="1"></rect>
+                </svg>
+                Confronto Diretto 1-vs-1 (Zero Pre-Training)
+              </span>
+            </h2>
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1rem;">
+              Carica in diretta <strong>qualsiasi immagine di riferimento (A)</strong> e <strong>qualsiasi immagine generata da AI (B)</strong>: il sistema misura la similarità del coseno su tutti i backbone, calcola la Patch Cosine Heatmap zero-shot e attiva Gemini Vision Critic.
+            </p>
+
+            <input type="text" id="pairSubjectLabel" class="form-input" placeholder="Nome opzionale del soggetto (es. Il mio personaggio / Prodotto)" />
+
+            <div class="pair-inputs-grid">
+              <div>
+                <div style="font-size: 0.8rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.4rem;">IMMAGINE A • Riferimento Originale</div>
+                <div class="dropzone" id="pairRefDropzone" style="padding: 1.2rem 0.8rem;">
+                  <input type="file" id="pairRefInput" accept="image/*" style="display: none;" />
+                  <div class="dropzone-text" style="font-size: 0.86rem;">Carica Riferimento A</div>
+                  <div class="dropzone-sub">Trascina o clicca</div>
+                  <img id="pairRefPreview" src="" alt="" style="display: none; width: 100%; max-height: 185px; object-fit: contain; margin-top: 0.65rem; border-radius: 8px;" />
+                </div>
+              </div>
+              <div>
+                <div style="font-size: 0.8rem; font-weight: 700; color: #a855f7; margin-bottom: 0.4rem;">IMMAGINE B • Generata da AI</div>
+                <div class="dropzone" id="pairGenDropzone" style="padding: 1.2rem 0.8rem;">
+                  <input type="file" id="pairGenInput" accept="image/*" style="display: none;" />
+                  <div class="dropzone-text" style="font-size: 0.86rem;">Carica Generata B</div>
+                  <div class="dropzone-sub">Trascina o clicca</div>
+                  <img id="pairGenPreview" src="" alt="" style="display: none; width: 100%; max-height: 185px; object-fit: contain; margin-top: 0.65rem; border-radius: 8px;" />
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap;">
+              <div style="font-size: 0.82rem; color: var(--text-muted);">
+                Soglia attiva: <strong id="pairThresholdDisplay" style="color: #38bdf8;">Auto (0.44 / 0.62)</strong>
+              </div>
+              <button class="btn btn-primary" id="runPairCompareBtn" style="padding: 0.78rem 1.4rem;">
+                ⚖️ Analizza Coppia A vs B
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">
+              <span class="card-title-left">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+                Esito Comparazione Diretta 1-vs-1
+              </span>
+              <span id="pairLatencyBadge" style="font-size: 0.74rem; color: var(--text-dim); font-family: var(--font-mono);"></span>
+            </h2>
+            <div id="pairResultArea">
+              <div class="result-placeholder">
+                <div style="font-weight: 600; color: #e2e8f0; margin-bottom: 0.3rem;">Carica due immagini per il confronto 1-vs-1</div>
+                <div style="font-size: 0.85rem;">Perfetto per testare dal vivo qualsiasi personaggio, prodotto o immagine portata dal Red Team!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 2: CATALOGO LIVE (UPLOAD & GESTIONE SOGGETTI IN DIRETTA)           -->
+    <!-- ====================================================================== -->
+    <div id="catalogTab" class="tab-pane">
+      <div class="demo-grid">
+        <div class="card">
+          <h2 class="card-title">
+            <span class="card-title-left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Registra Nuovo Soggetto in Diretta
+            </span>
+          </h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Carica 1–5 immagini di riferimento di un nuovo personaggio, mascotte o prodotto: il sistema calcola immediatamente gli embedding L2 (DINOv2, CLIP, ResNet-50, Baseline), il centroide cosenico e aggiorna la mappa PCA 2D senza alcun ri-addestramento.
+          </p>
+
+          <form id="addSubjectForm">
+            <label style="font-size: 0.8rem; color: #cbd5e1; font-weight: 600; display: block; margin-bottom: 0.3rem;">Nome Soggetto *</label>
+            <input type="text" id="newSubjectName" class="form-input" placeholder="Es. Cyber Panda, Sneaker Rossa, Logo Brand..." required />
+
+            <label style="font-size: 0.8rem; color: #cbd5e1; font-weight: 600; display: block; margin-bottom: 0.3rem;">Note Brand / Tratti Distintivi (opzionale, usate da Gemini Vision)</label>
+            <input type="text" id="newSubjectNotes" class="form-input" placeholder="Es. Felpa gialla, occhiali tondi neri, stile 3D clay..." />
+
+            <div class="dropzone" id="newSubjectDropzone" style="padding: 1.3rem;">
+              <input type="file" id="newSubjectFiles" accept="image/*" multiple style="display: none;" />
+              <div class="dropzone-text" style="font-size: 0.9rem;">Trascina o seleziona 1–5 immagini di riferimento</div>
+              <div class="dropzone-sub" id="newSubjectFilesLabel">Nessun file selezionato</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="saveSubjectBtn" style="width: 100%; margin-top: 1rem;">
+              ➕ Registra nel Catalogo & Calcola Centroide
+            </button>
+            <div id="addSubjectStatus" style="margin-top: 0.65rem; font-size: 0.82rem;"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">
+            <span class="card-title-left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              Spazio Latente Attuale del Catalogo (PCA 2D Live)
+            </span>
+          </h2>
+          <div id="catalogLatentMapBox" class="explain-panel" style="margin-bottom: 0;">
+            <div style="text-align: center; padding: 2rem; color: var(--text-muted);">Caricamento mappa PCA 2D...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.4rem;">
+        <h2 class="card-title">
+          <span class="card-title-left">Soggetti Attivi nel Catalogo</span>
+          <span id="catalogSummaryBadge" style="font-size: 0.82rem; color: #38bdf8;"></span>
+        </h2>
+        <div id="catalogSubjectsGrid" class="catalog-grid"></div>
+      </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 3: FEATURE & PERFORMANCE ANALYSIS                                  -->
+    <!-- ====================================================================== -->
+    <div id="metricsTab" class="tab-pane">
+      <div class="info-banner">
+        <h4>Protocollo di Misura (Contratto Hackathon — Regole 1, 2, 3 e 5)</h4>
+        <p>
+          Metrica primaria (<strong>Open-Set Macro F1</strong> + <strong>Open-Set AUROC</strong>) e Baseline classica
+          (<strong>Istogrammi HSV + Griglia RGB 4×4 + HOG 192-D</strong>) sono state definite prima dei test su un
+          <strong>Eval Set Held-Out di 22 immagini</strong> (16 scene/pose non presenti nei centroidi + 6 casi OOD/Drift/Red-Team inclusa una card di <em>Visual Prompt Injection</em>).
+          Tutti i numeri e i grafici sotto sono generati dalla stessa funzione <code>creator_id.py</code> usata nella demo live.
+        </p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Open-Set Macro F1 (Fusion)</div>
+          <div class="kpi-val" style="color: var(--accent-emerald);" id="kpiOpenF1">—</div>
+          <div class="kpi-sub" id="kpiDeltaBase">vs Baseline HSV+HOG</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Open-Set AUROC / OOD Rejection</div>
+          <div class="kpi-val" style="color: var(--accent-cyan);" id="kpiAuroc">—</div>
+          <div class="kpi-sub" id="kpiGap">Margine di separazione Noti vs OOD</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Silhouette Cosine (Unsupervised)</div>
+          <div class="kpi-val" style="color: var(--accent-violet);" id="kpiSilhouette">—</div>
+          <div class="kpi-sub" id="kpiAri">K-Means ARI senza etichette</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Latenza Media CPU (Fusion)</div>
+          <div class="kpi-val" style="color: var(--accent-amber);" id="kpiLatency">—</div>
+          <div class="kpi-sub" id="kpiThroughput">Throughput inferenza locale</div>
+        </div>
+      </div>
+
+      <!-- Table 1b: Face Identity Upgrade Benchmark (Ragazza Italiana vs Ragazza Nordica) -->
+      <div class="card" id="faceBenchmarkCard" style="margin-bottom: 1.3rem; display: none; border-color: rgba(56, 189, 248, 0.32);">
+        <h3 class="card-title">
+          <span class="card-title-left">🧬 Upgrade Pipeline Face Identity — Separazione Ritratti (Leave-One-Out CV)</span>
+          <span id="faceBenchSubtitle" style="font-size: 0.78rem; color: #38bdf8;"></span>
+        </h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Approccio / Spazio Feature</th>
+                <th>Sim. tra Centroidi (↓ meglio)</th>
+                <th>LOO Intra</th>
+                <th>LOO Cross (↓)</th>
+                <th>Margine (↑)</th>
+                <th>LOO Accuracy</th>
+                <th>FP Cross (↓)</th>
+                <th>Silhouette (Cos)</th>
+              </tr>
+            </thead>
+            <tbody id="faceBenchmarkBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top: 1rem;">
+          <img id="chartFaceIdentity" src="" alt="Confronto Face Identity" class="viz-img" />
+        </div>
+      </div>
+
+      <!-- Table 1: Multi-Backbone Feature & Performance Analysis -->
+      <div class="card" style="margin-bottom: 1.3rem;">
+        <h3 class="card-title">1. Feature & Performance Analysis — Confronto 5 Spazi di Rappresentazione</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Modello / Spazio Feature</th>
+                <th>Dim</th>
+                <th>Closed Acc (16)</th>
+                <th>Open Macro F1 (22)</th>
+                <th>Open AUROC</th>
+                <th>OOD Rej. (6)</th>
+                <th>Gap Noti-OOD</th>
+                <th>Silhouette (Cos)</th>
+                <th>K-Means ARI</th>
+                <th>Latenza CPU</th>
+              </tr>
+            </thead>
+            <tbody id="modelComparisonBody">
+              <tr><td colspan="10" style="text-align: center; color: var(--text-muted);">Caricamento metriche...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 2: Per-Subject Metrics -->
+      <div class="card" style="margin-bottom: 1.3rem;">
+        <h3 class="card-title">2. Metriche Per-Soggetto (e Rigetto Sconosciuti) — Fusion vs Baseline</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Soggetto</th>
+                <th>Support</th>
+                <th>Precision (Fusion)</th>
+                <th>Recall (Fusion)</th>
+                <th>F1 (Fusion)</th>
+                <th>Mean Cos (Fusion)</th>
+                <th>Min Cos</th>
+                <th>F1 (Baseline)</th>
+                <th>Δ F1 vs Baseline</th>
+              </tr>
+            </thead>
+            <tbody id="perSubjectBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 3: Adversarial Stress Test Breaking Points -->
+      <div class="card" style="margin-bottom: 1.3rem;">
+        <h3 class="card-title">3. Stress Test di Rottura (Dove il Sistema Regge e Dove Cede)</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Perturbazione Avversaria (su 4 render unseen)</th>
+                <th>Esito (τ=0.62)</th>
+                <th>Pass Rate</th>
+                <th>Mean Fusion Cos</th>
+                <th>Mean DINOv2 Cos</th>
+                <th>Mean CLIP Cos</th>
+                <th>Stato</th>
+              </tr>
+            </thead>
+            <tbody id="stressTestBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6 HD Plots -->
+      <div class="viz-grid">
+        <div class="viz-card wide">
+          <h4>Confronto Multi-Backbone: Accuratezza, Open-Set F1, AUROC e Silhouette Unsupervised</h4>
+          <img id="chartModelComparison" src="" alt="Confronto modelli" class="viz-img" />
+        </div>
+        <div class="viz-card wide">
+          <h4>Distribuzione Similarità Cosenica: Soggetti Noti vs OOD / Drift nei 5 Spazi di Feature</h4>
+          <img id="chartCosineDist" src="" alt="Distribuzioni coseno" class="viz-img" />
+        </div>
+        <div class="viz-card wide">
+          <h4>Feature Analysis Unsupervised (PCA 2D): Collasso della Baseline vs Cluster Fusion</h4>
+          <img id="chartPca" src="" alt="PCA 2D" class="viz-img" />
+        </div>
+        <div class="viz-card wide">
+          <h4>Matrice di Confusione Open-Set: Baseline Handcrafted vs CreatorID Fusion</h4>
+          <img id="chartConfusion" src="" alt="Matrice di confusione" class="viz-img" />
+        </div>
+        <div class="viz-card wide">
+          <h4>Calibrazione Soglia Open-Set & Performance Trade-Off (Latenza CPU vs F1)</h4>
+          <img id="chartThreshLat" src="" alt="Soglia e latenza" class="viz-img" />
+        </div>
+        <div class="viz-card wide">
+          <h4>F1-Score per Soggetto (e Rigetto Sconosciuti)</h4>
+          <img id="chartPerSubj" src="" alt="F1 per soggetto" class="viz-img" />
+        </div>
+      </div>
+
+      <!-- Table 4: Case-by-case Audit -->
+      <div class="card" style="margin-top: 1.3rem;">
+        <h3 class="card-title">4. Audit Dettagliato sui 22 Casi dell'Eval Set Held-Out</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Immagine Eval</th>
+                <th>Verità</th>
+                <th>Pred. Fusion</th>
+                <th>Fusion Cos</th>
+                <th>DINOv2</th>
+                <th>CLIP</th>
+                <th>Pred. Baseline</th>
+                <th>Base Cos</th>
+                <th>Stile CLIP</th>
+              </tr>
+            </thead>
+            <tbody id="evalCasesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 4: CONTRATTO HACKATHON & GUIDA DOCENTE                             -->
+    <!-- ====================================================================== -->
+    <div id="docTab" class="tab-pane">
+      <div class="card">
+        <h2 class="card-title">Contratto Hackathon, Architettura & Verifica del Docente</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">
+          Progetto realizzato da <strong>Amerigo Di Maria, Rubak Kannankara e Alessio Alaimo</strong> per l'Hackathon finale del corso
+          <em>Deep Learning, Unsupervised Learning e AI Generativa</em> (ITS Digital Academy 2026/2027).
+        </p>
+
+        <h4 style="color: var(--accent-cyan); margin: 1.1rem 0 0.4rem;">1. Unica Source of Truth & Interfaccia CLI (<code>predici.py</code>)</h4>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">
+          La stessa pipeline matematica di <code>creator_id.py</code> alimenta la CLI, la suite di benchmark e questa Web App:
+        </p>
+        <div class="code-box"># Identificazione 1-vs-N su catalogo (restituisce nome soggetto oppure 'sconosciuto')
+python3 predici.py data/eval/kitsune_neon/eval_1_unseen_quadruped.jpg
+
+# Confronto diretto 1-vs-1 tra qualsiasi coppia di immagini (Riferimento vs Generata)
+python3 predici.py --compare ref.jpg generated.jpg 0.62
+
+# Rigenera tutti i numeri, CSV e grafici HD della Feature & Performance Analysis
+python3 evaluate_benchmark.py</div>
+
+        <h4 style="color: var(--accent-cyan); margin: 1.1rem 0 0.4rem;">2. Copertura dei 3 Blocchi del Corso + Sfida "Tecnologia Mai Vista"</h4>
+        <ul style="margin-left: 1.35rem; color: #cbd5e1; font-size: 0.9rem; line-height: 1.8;">
+          <li><strong>Deep Learning (Lab 1–11):</strong> Confronto controllato fra Baseline Handcrafted (HSV+HOG), ResNet-50 (CNN), DINOv2-small (ViT self-supervised) e CLIP ViT-B/32, fusi in uno spazio unitario L2 esatto (<code>0.55·cos_DINO + 0.45·cos_CLIP</code>) con spiegabilità spaziale <em>Patch Cosine Heatmap</em> (16×16).</li>
+          <li><strong>Unsupervised Learning (Lab 12–16):</strong> Proiezione <strong>PCA 2D</strong> live dello spazio latente, <strong>K-Means clustering</strong> (ARI/NMI/Silhouette senza etichette) e <strong>Isolation Forest + Z-score cosenico</strong> per segnalare drift e anomalie OOD.</li>
+          <li><strong>AI Generativa & Sfida "Tecnologia Mai Vista" (Lab 17–21 + Sfida 14:00):</strong> Integrazione end-to-end di <strong>Immagini dentro il Prompt</strong> via Gemini Vision API (<code>gemini-flash-lite-latest</code>): il modello riceve visivamente sia il riferimento sia l'immagine generata, diagnostica il drift e propone un <em>Prompt Fix</em> copiabile, con cache deterministica su disco (<code>cache_vision_llm.json</code>) e fallback offline.</li>
+        </ul>
+
+        <h4 style="color: var(--accent-cyan); margin: 1.1rem 0 0.4rem;">3. Difesa Red Team (6 Categorie del Dossier) & Limiti Dichiarati</h4>
+        <ul style="margin-left: 1.35rem; color: #cbd5e1; font-size: 0.9rem; line-height: 1.8;">
+          <li><strong>Manipolazione / Visual Prompt Injection:</strong> Testata esplicitamente con <code>ood_6_prompt_injection.jpg</code>: gli encoder neurali ignorano il testo stampato (Cosine=0.21 &lt; 0.62 → rifiutata), e il critic LLM applica sia system-prompt anti-injection sia un guardrail numerico che impedisce di approvare input sotto soglia.</li>
+          <li><strong>Casi Limite:</strong> Validazione su file 0 byte, formati corrotti, immagini &gt;15 MB, downscale automatico oltre 2048 px, gestione EXIF/RGBA e avvisi su immagini buie/vuote.</li>
+          <li><strong>Limiti Onesti (misurati nello Stress Test):</strong> il sistema <strong>cede</strong> in caso di occlusione centrale &gt;60%, sfocatura estrema, ritagli marginali dove il soggetto sparisce (&lt;15% dell'area) o inversione cromatica completa; inoltre in scene multi-soggetto (due personaggi affiancati) il vettore globale media le due identità. Non adatto a biometria di persone reali senza consenso.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

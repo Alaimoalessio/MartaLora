@@ -1,0 +1,7 @@
+Soggetto,Support,Fusion_Precision,Fusion_Recall,Fusion_F1,Fusion_Mean_Cos,Fusion_Min_Cos,Baseline_F1,Baseline_Mean_Cos,Delta_F1
+capitano_micio,4,1.0,1.0,1.0,0.84,0.8,0.6,0.875,0.4
+kitsune_neon,4,1.0,1.0,1.0,0.885,0.831,0.667,0.841,0.333
+mokabot,4,1.0,1.0,1.0,0.898,0.852,0.667,0.831,0.333
+volt_sneaker,4,1.0,1.0,1.0,0.835,0.801,0.0,0.786,1.0
+sconosciuto,6,1.0,1.0,1.0,0.298,0.209,0.444,0.819,0.556
+MEDIA (Macro Avg),22,1.0,1.0,1.0,0.71,0.209,0.476,0.83,0.524

@@ -1,0 +1,8 @@
+perturbation,open_set_pass_rate,passed_cases,mean_fusion_sim,mean_dinov2_sim,mean_clip_sim,status
+Originale Held-Out,1.0,4/4,0.8891,0.8602,0.9242,REGGE
+Sottoesposizione Estrema (-80%),1.0,4/4,0.8522,0.8393,0.8678,REGGE
+Sfocatura Pesante (Blur r=14),0.25,1/4,0.5968,0.4934,0.7233,CEDE
+Inversione Colori (Negativo),1.0,4/4,0.7821,0.7461,0.8256,REGGE
+Rumore Gaussiano Forte (σ=68),1.0,4/4,0.8038,0.7583,0.8591,REGGE
+Occlusione Centrale (62% area),0.0,0/4,0.4239,0.2593,0.6233,CEDE
+Ritaglio Estremo Angolo (9% area),0.0,0/4,0.3509,0.1637,0.5769,CEDE

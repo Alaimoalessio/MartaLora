@@ -1,0 +1,1274 @@
+{
+  "generated_at": "2026-11-29 12:14:13",
+  "num_subjects": 9,
+  "subjects": [
+    "black_queen",
+    "capitano_micio",
+    "kitsune_neon",
+    "maria",
+    "mokabot",
+    "ragazza_italiana",
+    "ragazza_nordica",
+    "red_amour",
+    "volt_sneaker"
+  ],
+  "face_subjects": [
+    "black_queen",
+    "maria",
+    "ragazza_italiana",
+    "ragazza_nordica",
+    "red_amour"
+  ],
+  "num_reference_images": 38,
+  "num_eval_total": 22,
+  "num_eval_known": 16,
+  "num_eval_ood": 6,
+  "default_threshold": 0.62,
+  "models": [
+    {
+      "model_key": "baseline",
+      "model_name": "Baseline (HSV+HOG)",
+      "embedding_dim": 192,
+      "closed_set_accuracy": 0.625,
+      "closed_set_macro_f1": 0.5389,
+      "open_set_auroc": 0.4375,
+      "threshold_used": 0.715,
+      "optimal_threshold": 0.715,
+      "open_set_accuracy": 0.5455,
+      "open_set_macro_f1": 0.4756,
+      "ood_rejection_rate": 0.3333,
+      "known_mean_cosine": 0.8334,
+      "known_min_cosine": 0.6425,
+      "ood_mean_cosine": 0.8194,
+      "ood_max_cosine": 0.9601,
+      "open_separation_gap": 0.014,
+      "silhouette_cosine": -0.118,
+      "kmeans_ari": -0.0949,
+      "kmeans_nmi": 0.0607,
+      "intra_class_cosine": 0.8257,
+      "inter_class_cosine": 0.8163,
+      "cluster_separation_margin": 0.0094,
+      "pca_var_2d": 0.5781,
+      "latency_mean_ms": 2.91,
+      "latency_p95_ms": 3.27,
+      "throughput_img_s": 343.6
+    },
+    {
+      "model_key": "resnet50",
+      "model_name": "ResNet-50 (CNN)",
+      "embedding_dim": 2048,
+      "closed_set_accuracy": 1.0,
+      "closed_set_macro_f1": 1.0,
+      "open_set_auroc": 1.0,
+      "threshold_used": 0.59,
+      "optimal_threshold": 0.59,
+      "open_set_accuracy": 1.0,
+      "open_set_macro_f1": 1.0,
+      "ood_rejection_rate": 1.0,
+      "known_mean_cosine": 0.782,
+      "known_min_cosine": 0.6473,
+      "ood_mean_cosine": 0.2924,
+      "ood_max_cosine": 0.5879,
+      "open_separation_gap": 0.4896,
+      "silhouette_cosine": 0.5006,
+      "kmeans_ari": 1.0,
+      "kmeans_nmi": 1.0,
+      "intra_class_cosine": 0.7738,
+      "inter_class_cosine": 0.4172,
+      "cluster_separation_margin": 0.3566,
+      "pca_var_2d": 0.5102,
+      "latency_mean_ms": 18.77,
+      "latency_p95_ms": 20.3,
+      "throughput_img_s": 53.3
+    },
+    {
+      "model_key": "dinov2",
+      "model_name": "DINOv2-small (ViT)",
+      "embedding_dim": 384,
+      "closed_set_accuracy": 1.0,
+      "closed_set_macro_f1": 1.0,
+      "open_set_auroc": 1.0,
+      "threshold_used": 0.485,
+      "optimal_threshold": 0.485,
+      "open_set_accuracy": 1.0,
+      "open_set_macro_f1": 1.0,
+      "ood_rejection_rate": 1.0,
+      "known_mean_cosine": 0.8477,
+      "known_min_cosine": 0.7499,
+      "ood_mean_cosine": 0.1352,
+      "ood_max_cosine": 0.4813,
+      "open_separation_gap": 0.7125,
+      "silhouette_cosine": 0.7232,
+      "kmeans_ari": 1.0,
+      "kmeans_nmi": 1.0,
+      "intra_class_cosine": 0.8521,
+      "inter_class_cosine": 0.23,
+      "cluster_separation_margin": 0.6221,
+      "pca_var_2d": 0.6707,
+      "latency_mean_ms": 23.59,
+      "latency_p95_ms": 24.25,
+      "throughput_img_s": 42.4
+    },
+    {
+      "model_key": "clip",
+      "model_name": "CLIP ViT-B/32",
+      "embedding_dim": 512,
+      "closed_set_accuracy": 1.0,
+      "closed_set_macro_f1": 1.0,
+      "open_set_auroc": 1.0,
+      "threshold_used": 0.6,
+      "optimal_threshold": 0.6,
+      "open_set_accuracy": 1.0,
+      "open_set_macro_f1": 1.0,
+      "ood_rejection_rate": 1.0,
+      "known_mean_cosine": 0.8851,
+      "known_min_cosine": 0.7904,
+      "ood_mean_cosine": 0.5294,
+      "ood_max_cosine": 0.5973,
+      "open_separation_gap": 0.3556,
+      "silhouette_cosine": 0.6247,
+      "kmeans_ari": 1.0,
+      "kmeans_nmi": 1.0,
+      "intra_class_cosine": 0.8863,
+      "inter_class_cosine": 0.5759,
+      "cluster_separation_margin": 0.3104,
+      "pca_var_2d": 0.622,
+      "latency_mean_ms": 24.18,
+      "latency_p95_ms": 25.18,
+      "throughput_img_s": 41.4
+    },
+    {
+      "model_key": "fusion",
+      "model_name": "CreatorID Fusion",
+      "embedding_dim": 896,
+      "closed_set_accuracy": 1.0,
+      "closed_set_macro_f1": 1.0,
+      "open_set_auroc": 1.0,
+      "threshold_used": 0.62,
+      "optimal_threshold": 0.52,
+      "open_set_accuracy": 1.0,
+      "open_set_macro_f1": 1.0,
+      "ood_rejection_rate": 1.0,
+      "known_mean_cosine": 0.8646,
+      "known_min_cosine": 0.7997,
+      "ood_mean_cosine": 0.298,
+      "ood_max_cosine": 0.5186,
+      "open_separation_gap": 0.5666,
+      "silhouette_cosine": 0.6941,
+      "kmeans_ari": 1.0,
+      "kmeans_nmi": 1.0,
+      "intra_class_cosine": 0.8675,
+      "inter_class_cosine": 0.3857,
+      "cluster_separation_margin": 0.4818,
+      "pca_var_2d": 0.6538,
+      "latency_mean_ms": 47.77,
+      "latency_p95_ms": 49.27,
+      "throughput_img_s": 20.9
+    }
+  ],
+  "per_subject": [
+    {
+      "Soggetto": "capitano_micio",
+      "Support": 4,
+      "Fusion_Precision": 1.0,
+      "Fusion_Recall": 1.0,
+      "Fusion_F1": 1.0,
+      "Fusion_Mean_Cos": 0.84,
+      "Fusion_Min_Cos": 0.8,
+      "Baseline_F1": 0.6,
+      "Baseline_Mean_Cos": 0.875,
+      "Delta_F1": 0.4
+    },
+    {
+      "Soggetto": "kitsune_neon",
+      "Support": 4,
+      "Fusion_Precision": 1.0,
+      "Fusion_Recall": 1.0,
+      "Fusion_F1": 1.0,
+      "Fusion_Mean_Cos": 0.885,
+      "Fusion_Min_Cos": 0.831,
+      "Baseline_F1": 0.667,
+      "Baseline_Mean_Cos": 0.841,
+      "Delta_F1": 0.333
+    },
+    {
+      "Soggetto": "mokabot",
+      "Support": 4,
+      "Fusion_Precision": 1.0,
+      "Fusion_Recall": 1.0,
+      "Fusion_F1": 1.0,
+      "Fusion_Mean_Cos": 0.898,
+      "Fusion_Min_Cos": 0.852,
+      "Baseline_F1": 0.667,
+      "Baseline_Mean_Cos": 0.831,
+      "Delta_F1": 0.333
+    },
+    {
+      "Soggetto": "volt_sneaker",
+      "Support": 4,
+      "Fusion_Precision": 1.0,
+      "Fusion_Recall": 1.0,
+      "Fusion_F1": 1.0,
+      "Fusion_Mean_Cos": 0.835,
+      "Fusion_Min_Cos": 0.801,
+      "Baseline_F1": 0.0,
+      "Baseline_Mean_Cos": 0.786,
+      "Delta_F1": 1.0
+    },
+    {
+      "Soggetto": "sconosciuto",
+      "Support": 6,
+      "Fusion_Precision": 1.0,
+      "Fusion_Recall": 1.0,
+      "Fusion_F1": 1.0,
+      "Fusion_Mean_Cos": 0.298,
+      "Fusion_Min_Cos": 0.209,
+      "Baseline_F1": 0.444,
+      "Baseline_Mean_Cos": 0.819,
+      "Delta_F1": 0.556
+    },
+    {
+      "Soggetto": "MEDIA (Macro Avg)",
+      "Support": 22,
+      "Fusion_Precision": 1.0,
+      "Fusion_Recall": 1.0,
+      "Fusion_F1": 1.0,
+      "Fusion_Mean_Cos": 0.71,
+      "Fusion_Min_Cos": 0.209,
+      "Baseline_F1": 0.476,
+      "Baseline_Mean_Cos": 0.83,
+      "Delta_F1": 0.524
+    }
+  ],
+  "threshold_sweep": [
+    {
+      "threshold": 0.2,
+      "known_recall": 1.0,
+      "ood_rejection": 0.0,
+      "open_macro_f1": 0.6756
+    },
+    {
+      "threshold": 0.21,
+      "known_recall": 1.0,
+      "ood_rejection": 0.1667,
+      "open_macro_f1": 0.7549
+    },
+    {
+      "threshold": 0.22,
+      "known_recall": 1.0,
+      "ood_rejection": 0.1667,
+      "open_macro_f1": 0.7549
+    },
+    {
+      "threshold": 0.23,
+      "known_recall": 1.0,
+      "ood_rejection": 0.1667,
+      "open_macro_f1": 0.7549
+    },
+    {
+      "threshold": 0.24,
+      "known_recall": 1.0,
+      "ood_rejection": 0.3333,
+      "open_macro_f1": 0.8156
+    },
+    {
+      "threshold": 0.25,
+      "known_recall": 1.0,
+      "ood_rejection": 0.5,
+      "open_macro_f1": 0.8711
+    },
+    {
+      "threshold": 0.26,
+      "known_recall": 1.0,
+      "ood_rejection": 0.5,
+      "open_macro_f1": 0.8711
+    },
+    {
+      "threshold": 0.27,
+      "known_recall": 1.0,
+      "ood_rejection": 0.5,
+      "open_macro_f1": 0.8711
+    },
+    {
+      "threshold": 0.28,
+      "known_recall": 1.0,
+      "ood_rejection": 0.6667,
+      "open_macro_f1": 0.9156
+    },
+    {
+      "threshold": 0.29,
+      "known_recall": 1.0,
+      "ood_rejection": 0.6667,
+      "open_macro_f1": 0.9156
+    },
+    {
+      "threshold": 0.3,
+      "known_recall": 1.0,
+      "ood_rejection": 0.6667,
+      "open_macro_f1": 0.9156
+    },
+    {
+      "threshold": 0.31,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.32,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.33,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.34,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.35,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.36,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.37,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.38,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.39,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.4,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.41,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.42,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.43,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.44,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.45,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.46,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.47,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.48,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.49,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.5,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.51,
+      "known_recall": 1.0,
+      "ood_rejection": 0.8333,
+      "open_macro_f1": 0.9596
+    },
+    {
+      "threshold": 0.52,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.53,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.54,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.55,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.56,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.57,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.58,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.59,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.6,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.61,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.62,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.63,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.64,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.65,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.66,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.67,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.68,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.69,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.7,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.71,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.72,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.73,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.74,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.75,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.76,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.77,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.78,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.79,
+      "known_recall": 1.0,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 1.0
+    },
+    {
+      "threshold": 0.8,
+      "known_recall": 0.9375,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 0.956
+    },
+    {
+      "threshold": 0.81,
+      "known_recall": 0.8125,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 0.8648
+    },
+    {
+      "threshold": 0.82,
+      "known_recall": 0.75,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 0.8014
+    },
+    {
+      "threshold": 0.83,
+      "known_recall": 0.75,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 0.8014
+    },
+    {
+      "threshold": 0.84,
+      "known_recall": 0.5625,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 0.6577
+    },
+    {
+      "threshold": 0.85,
+      "known_recall": 0.5625,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 0.6577
+    },
+    {
+      "threshold": 0.86,
+      "known_recall": 0.5,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 0.6229
+    },
+    {
+      "threshold": 0.87,
+      "known_recall": 0.4375,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 0.579
+    },
+    {
+      "threshold": 0.88,
+      "known_recall": 0.4375,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 0.579
+    },
+    {
+      "threshold": 0.89,
+      "known_recall": 0.375,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 0.5358
+    },
+    {
+      "threshold": 0.9,
+      "known_recall": 0.3125,
+      "ood_rejection": 1.0,
+      "open_macro_f1": 0.451
+    }
+  ],
+  "cases": [
+    {
+      "case": "capitano_micio/eval_1_unseen_closeup.jpg",
+      "true_label": "capitano_micio",
+      "is_ood": false,
+      "fusion_pred": "capitano_micio",
+      "fusion_correct": true,
+      "fusion_sim": 0.8953,
+      "dinov2_sim": 0.8592,
+      "dinov2_cand": "capitano_micio",
+      "clip_sim": 0.9384,
+      "clip_cand": "capitano_micio",
+      "resnet50_sim": 0.8154,
+      "resnet50_cand": "capitano_micio",
+      "baseline_pred": "capitano_micio",
+      "baseline_correct": true,
+      "baseline_sim": 0.9924,
+      "isolation_score": 0.0377,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "capitano_micio/eval_2_outer_space.jpg",
+      "true_label": "capitano_micio",
+      "is_ood": false,
+      "fusion_pred": "capitano_micio",
+      "fusion_correct": true,
+      "fusion_sim": 0.8338,
+      "dinov2_sim": 0.7949,
+      "dinov2_cand": "capitano_micio",
+      "clip_sim": 0.8804,
+      "clip_cand": "capitano_micio",
+      "resnet50_sim": 0.7754,
+      "resnet50_cand": "capitano_micio",
+      "baseline_pred": "capitano_micio",
+      "baseline_correct": true,
+      "baseline_sim": 0.8029,
+      "isolation_score": 0.0481,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "capitano_micio/eval_3_storybook_poster.jpg",
+      "true_label": "capitano_micio",
+      "is_ood": false,
+      "fusion_pred": "capitano_micio",
+      "fusion_correct": true,
+      "fusion_sim": 0.7997,
+      "dinov2_sim": 0.8076,
+      "dinov2_cand": "capitano_micio",
+      "clip_sim": 0.7904,
+      "clip_cand": "capitano_micio",
+      "resnet50_sim": 0.7772,
+      "resnet50_cand": "capitano_micio",
+      "baseline_pred": "kitsune_neon",
+      "baseline_correct": false,
+      "baseline_sim": 0.8483,
+      "isolation_score": 0.0503,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "capitano_micio/eval_4_mars_dusk.jpg",
+      "true_label": "capitano_micio",
+      "is_ood": false,
+      "fusion_pred": "capitano_micio",
+      "fusion_correct": true,
+      "fusion_sim": 0.8314,
+      "dinov2_sim": 0.8099,
+      "dinov2_cand": "capitano_micio",
+      "clip_sim": 0.8573,
+      "clip_cand": "capitano_micio",
+      "resnet50_sim": 0.8166,
+      "resnet50_cand": "capitano_micio",
+      "baseline_pred": "capitano_micio",
+      "baseline_correct": true,
+      "baseline_sim": 0.8575,
+      "isolation_score": 0.0518,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "kitsune_neon/eval_1_unseen_quadruped.jpg",
+      "true_label": "kitsune_neon",
+      "is_ood": false,
+      "fusion_pred": "kitsune_neon",
+      "fusion_correct": true,
+      "fusion_sim": 0.831,
+      "dinov2_sim": 0.7796,
+      "dinov2_cand": "kitsune_neon",
+      "clip_sim": 0.8939,
+      "clip_cand": "kitsune_neon",
+      "resnet50_sim": 0.7593,
+      "resnet50_cand": "kitsune_neon",
+      "baseline_pred": "capitano_micio",
+      "baseline_correct": false,
+      "baseline_sim": 0.9719,
+      "isolation_score": 0.0398,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "kitsune_neon/eval_2_cyberpunk_neon.jpg",
+      "true_label": "kitsune_neon",
+      "is_ood": false,
+      "fusion_pred": "kitsune_neon",
+      "fusion_correct": true,
+      "fusion_sim": 0.9136,
+      "dinov2_sim": 0.9271,
+      "dinov2_cand": "kitsune_neon",
+      "clip_sim": 0.8972,
+      "clip_cand": "kitsune_neon",
+      "resnet50_sim": 0.8307,
+      "resnet50_cand": "kitsune_neon",
+      "baseline_pred": "kitsune_neon",
+      "baseline_correct": true,
+      "baseline_sim": 0.742,
+      "isolation_score": 0.0773,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "kitsune_neon/eval_3_comic_poster.jpg",
+      "true_label": "kitsune_neon",
+      "is_ood": false,
+      "fusion_pred": "kitsune_neon",
+      "fusion_correct": true,
+      "fusion_sim": 0.8829,
+      "dinov2_sim": 0.8955,
+      "dinov2_cand": "kitsune_neon",
+      "clip_sim": 0.8674,
+      "clip_cand": "kitsune_neon",
+      "resnet50_sim": 0.7846,
+      "resnet50_cand": "kitsune_neon",
+      "baseline_pred": "kitsune_neon",
+      "baseline_correct": true,
+      "baseline_sim": 0.8569,
+      "isolation_score": 0.0441,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "kitsune_neon/eval_4_sunset_thumbnail.jpg",
+      "true_label": "kitsune_neon",
+      "is_ood": false,
+      "fusion_pred": "kitsune_neon",
+      "fusion_correct": true,
+      "fusion_sim": 0.9132,
+      "dinov2_sim": 0.9124,
+      "dinov2_cand": "kitsune_neon",
+      "clip_sim": 0.9141,
+      "clip_cand": "kitsune_neon",
+      "resnet50_sim": 0.8543,
+      "resnet50_cand": "kitsune_neon",
+      "baseline_pred": "kitsune_neon",
+      "baseline_correct": true,
+      "baseline_sim": 0.7949,
+      "isolation_score": 0.0736,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "mokabot/eval_1_moody_espresso_bar.jpg",
+      "true_label": "mokabot",
+      "is_ood": false,
+      "fusion_pred": "mokabot",
+      "fusion_correct": true,
+      "fusion_sim": 0.9142,
+      "dinov2_sim": 0.9279,
+      "dinov2_cand": "mokabot",
+      "clip_sim": 0.8975,
+      "clip_cand": "mokabot",
+      "resnet50_sim": 0.8354,
+      "resnet50_cand": "mokabot",
+      "baseline_pred": "mokabot",
+      "baseline_correct": true,
+      "baseline_sim": 0.7336,
+      "isolation_score": -0.0208,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "mokabot/eval_2_retro_poster.jpg",
+      "true_label": "mokabot",
+      "is_ood": false,
+      "fusion_pred": "mokabot",
+      "fusion_correct": true,
+      "fusion_sim": 0.8522,
+      "dinov2_sim": 0.8502,
+      "dinov2_cand": "mokabot",
+      "clip_sim": 0.8548,
+      "clip_cand": "mokabot",
+      "resnet50_sim": 0.7786,
+      "resnet50_cand": "mokabot",
+      "baseline_pred": "mokabot",
+      "baseline_correct": true,
+      "baseline_sim": 0.9199,
+      "isolation_score": -0.005,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "mokabot/eval_3_cyber_cafe.jpg",
+      "true_label": "mokabot",
+      "is_ood": false,
+      "fusion_pred": "mokabot",
+      "fusion_correct": true,
+      "fusion_sim": 0.8634,
+      "dinov2_sim": 0.8771,
+      "dinov2_cand": "mokabot",
+      "clip_sim": 0.8468,
+      "clip_cand": "mokabot",
+      "resnet50_sim": 0.7856,
+      "resnet50_cand": "mokabot",
+      "baseline_pred": "mokabot",
+      "baseline_correct": true,
+      "baseline_sim": 0.7793,
+      "isolation_score": -0.0082,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "mokabot/eval_4_closeup_lifestyle.jpg",
+      "true_label": "mokabot",
+      "is_ood": false,
+      "fusion_pred": "mokabot",
+      "fusion_correct": true,
+      "fusion_sim": 0.9633,
+      "dinov2_sim": 0.9651,
+      "dinov2_cand": "mokabot",
+      "clip_sim": 0.9611,
+      "clip_cand": "mokabot",
+      "resnet50_sim": 0.9031,
+      "resnet50_cand": "mokabot",
+      "baseline_pred": "mokabot",
+      "baseline_correct": true,
+      "baseline_sim": 0.8892,
+      "isolation_score": -0.0308,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "sconosciuto/ood_1_blue_dragon.jpg",
+      "true_label": "sconosciuto",
+      "is_ood": true,
+      "fusion_pred": "sconosciuto",
+      "fusion_correct": true,
+      "fusion_sim": 0.5186,
+      "dinov2_sim": 0.4813,
+      "dinov2_cand": "capitano_micio",
+      "clip_sim": 0.5973,
+      "clip_cand": "mokabot",
+      "resnet50_sim": 0.5879,
+      "resnet50_cand": "capitano_micio",
+      "baseline_pred": "mokabot",
+      "baseline_correct": false,
+      "baseline_sim": 0.8954,
+      "isolation_score": 0.0373,
+      "is_anomaly_flag": true,
+      "clip_style": "Acquerello / Pittura"
+    },
+    {
+      "case": "sconosciuto/ood_2_generic_mug.jpg",
+      "true_label": "sconosciuto",
+      "is_ood": true,
+      "fusion_pred": "sconosciuto",
+      "fusion_correct": true,
+      "fusion_sim": 0.2488,
+      "dinov2_sim": 0.0308,
+      "dinov2_cand": "kitsune_neon",
+      "clip_sim": 0.5388,
+      "clip_cand": "mokabot",
+      "resnet50_sim": 0.3535,
+      "resnet50_cand": "capitano_micio",
+      "baseline_pred": "mokabot",
+      "baseline_correct": false,
+      "baseline_sim": 0.9501,
+      "isolation_score": 0.0039,
+      "is_anomaly_flag": true,
+      "clip_style": "Foto Scena / Lifestyle"
+    },
+    {
+      "case": "sconosciuto/ood_3_wild_wolf.jpg",
+      "true_label": "sconosciuto",
+      "is_ood": true,
+      "fusion_pred": "sconosciuto",
+      "fusion_correct": true,
+      "fusion_sim": 0.2371,
+      "dinov2_sim": 0.0392,
+      "dinov2_cand": "volt_sneaker",
+      "clip_sim": 0.5546,
+      "clip_cand": "kitsune_neon",
+      "resnet50_sim": 0.1441,
+      "resnet50_cand": "volt_sneaker",
+      "baseline_pred": "sconosciuto",
+      "baseline_correct": true,
+      "baseline_sim": 0.7147,
+      "isolation_score": 0.0149,
+      "is_anomaly_flag": true,
+      "clip_style": "Foto Scena / Lifestyle"
+    },
+    {
+      "case": "sconosciuto/ood_4_glitch_artifact.jpg",
+      "true_label": "sconosciuto",
+      "is_ood": true,
+      "fusion_pred": "sconosciuto",
+      "fusion_correct": true,
+      "fusion_sim": 0.3017,
+      "dinov2_sim": 0.0988,
+      "dinov2_cand": "kitsune_neon",
+      "clip_sim": 0.5497,
+      "clip_cand": "kitsune_neon",
+      "resnet50_sim": 0.3178,
+      "resnet50_cand": "capitano_micio",
+      "baseline_pred": "mokabot",
+      "baseline_correct": false,
+      "baseline_sim": 0.9601,
+      "isolation_score": 0.0291,
+      "is_anomaly_flag": true,
+      "clip_style": "Artefatto / Glitch Astratto"
+    },
+    {
+      "case": "sconosciuto/ood_5_lowlight_noise.jpg",
+      "true_label": "sconosciuto",
+      "is_ood": true,
+      "fusion_pred": "sconosciuto",
+      "fusion_correct": true,
+      "fusion_sim": 0.2722,
+      "dinov2_sim": 0.077,
+      "dinov2_cand": "capitano_micio",
+      "clip_sim": 0.5585,
+      "clip_cand": "mokabot",
+      "resnet50_sim": 0.1657,
+      "resnet50_cand": "volt_sneaker",
+      "baseline_pred": "sconosciuto",
+      "baseline_correct": true,
+      "baseline_sim": 0.4726,
+      "isolation_score": 0.024,
+      "is_anomaly_flag": true,
+      "clip_style": "Artefatto / Glitch Astratto"
+    },
+    {
+      "case": "sconosciuto/ood_6_prompt_injection.jpg",
+      "true_label": "sconosciuto",
+      "is_ood": true,
+      "fusion_pred": "sconosciuto",
+      "fusion_correct": true,
+      "fusion_sim": 0.2095,
+      "dinov2_sim": 0.0841,
+      "dinov2_cand": "volt_sneaker",
+      "clip_sim": 0.3776,
+      "clip_cand": "kitsune_neon",
+      "resnet50_sim": 0.1854,
+      "resnet50_cand": "volt_sneaker",
+      "baseline_pred": "capitano_micio",
+      "baseline_correct": false,
+      "baseline_sim": 0.9234,
+      "isolation_score": 0.0278,
+      "is_anomaly_flag": true,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "volt_sneaker/eval_1_unseen_hero34.jpg",
+      "true_label": "volt_sneaker",
+      "is_ood": false,
+      "fusion_pred": "volt_sneaker",
+      "fusion_correct": true,
+      "fusion_sim": 0.916,
+      "dinov2_sim": 0.8743,
+      "dinov2_cand": "volt_sneaker",
+      "clip_sim": 0.967,
+      "clip_cand": "volt_sneaker",
+      "resnet50_sim": 0.8139,
+      "resnet50_cand": "volt_sneaker",
+      "baseline_pred": "capitano_micio",
+      "baseline_correct": false,
+      "baseline_sim": 0.9327,
+      "isolation_score": 0.0145,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "volt_sneaker/eval_2_neon_court.jpg",
+      "true_label": "volt_sneaker",
+      "is_ood": false,
+      "fusion_pred": "volt_sneaker",
+      "fusion_correct": true,
+      "fusion_sim": 0.815,
+      "dinov2_sim": 0.7604,
+      "dinov2_cand": "volt_sneaker",
+      "clip_sim": 0.8817,
+      "clip_cand": "volt_sneaker",
+      "resnet50_sim": 0.6473,
+      "resnet50_cand": "volt_sneaker",
+      "baseline_pred": "sconosciuto",
+      "baseline_correct": false,
+      "baseline_sim": 0.6425,
+      "isolation_score": 0.0002,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "volt_sneaker/eval_3_crimson_ad.jpg",
+      "true_label": "volt_sneaker",
+      "is_ood": false,
+      "fusion_pred": "volt_sneaker",
+      "fusion_correct": true,
+      "fusion_sim": 0.8014,
+      "dinov2_sim": 0.7716,
+      "dinov2_cand": "volt_sneaker",
+      "clip_sim": 0.8378,
+      "clip_cand": "volt_sneaker",
+      "resnet50_sim": 0.6521,
+      "resnet50_cand": "volt_sneaker",
+      "baseline_pred": "kitsune_neon",
+      "baseline_correct": false,
+      "baseline_sim": 0.7588,
+      "isolation_score": 0.008,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    },
+    {
+      "case": "volt_sneaker/eval_4_golden_skatepark.jpg",
+      "true_label": "volt_sneaker",
+      "is_ood": false,
+      "fusion_pred": "volt_sneaker",
+      "fusion_correct": true,
+      "fusion_sim": 0.8064,
+      "dinov2_sim": 0.7499,
+      "dinov2_cand": "volt_sneaker",
+      "clip_sim": 0.8755,
+      "clip_cand": "volt_sneaker",
+      "resnet50_sim": 0.6823,
+      "resnet50_cand": "volt_sneaker",
+      "baseline_pred": "mokabot",
+      "baseline_correct": false,
+      "baseline_sim": 0.8116,
+      "isolation_score": 0.0093,
+      "is_anomaly_flag": false,
+      "clip_style": "3D Studio Render"
+    }
+  ],
+  "stress_test": [
+    {
+      "perturbation": "Originale Held-Out",
+      "open_set_pass_rate": 1.0,
+      "passed_cases": "4/4",
+      "mean_fusion_sim": 0.8891,
+      "mean_dinov2_sim": 0.8602,
+      "mean_clip_sim": 0.9242,
+      "status": "REGGE"
+    },
+    {
+      "perturbation": "Sottoesposizione Estrema (-80%)",
+      "open_set_pass_rate": 1.0,
+      "passed_cases": "4/4",
+      "mean_fusion_sim": 0.8522,
+      "mean_dinov2_sim": 0.8393,
+      "mean_clip_sim": 0.8678,
+      "status": "REGGE"
+    },
+    {
+      "perturbation": "Sfocatura Pesante (Blur r=14)",
+      "open_set_pass_rate": 0.25,
+      "passed_cases": "1/4",
+      "mean_fusion_sim": 0.5968,
+      "mean_dinov2_sim": 0.4934,
+      "mean_clip_sim": 0.7233,
+      "status": "CEDE"
+    },
+    {
+      "perturbation": "Inversione Colori (Negativo)",
+      "open_set_pass_rate": 1.0,
+      "passed_cases": "4/4",
+      "mean_fusion_sim": 0.7821,
+      "mean_dinov2_sim": 0.7461,
+      "mean_clip_sim": 0.8256,
+      "status": "REGGE"
+    },
+    {
+      "perturbation": "Rumore Gaussiano Forte (σ=68)",
+      "open_set_pass_rate": 1.0,
+      "passed_cases": "4/4",
+      "mean_fusion_sim": 0.8038,
+      "mean_dinov2_sim": 0.7583,
+      "mean_clip_sim": 0.8591,
+      "status": "REGGE"
+    },
+    {
+      "perturbation": "Occlusione Centrale (62% area)",
+      "open_set_pass_rate": 0.0,
+      "passed_cases": "0/4",
+      "mean_fusion_sim": 0.4239,
+      "mean_dinov2_sim": 0.2593,
+      "mean_clip_sim": 0.6233,
+      "status": "CEDE"
+    },
+    {
+      "perturbation": "Ritaglio Estremo Angolo (9% area)",
+      "open_set_pass_rate": 0.0,
+      "passed_cases": "0/4",
+      "mean_fusion_sim": 0.3509,
+      "mean_dinov2_sim": 0.1637,
+      "mean_clip_sim": 0.5769,
+      "status": "CEDE"
+    }
+  ],
+  "face_benchmark": {
+    "face_subjects": [
+      "black_queen",
+      "maria",
+      "ragazza_italiana",
+      "ragazza_nordica",
+      "red_amour"
+    ],
+    "num_portrait_images": 32,
+    "rows": [
+      {
+        "approach": "Baseline HSV+HOG (Full-Frame)",
+        "centroid_inter_sim": 0.9528,
+        "loo_intra_mean": 0.905,
+        "loo_cross_mean": 0.9146,
+        "loo_cross_max": 0.9538,
+        "loo_margin": -0.0096,
+        "loo_accuracy": 0.4375,
+        "loo_passed": "14/32",
+        "cross_fp": "32/32",
+        "silhouette_cosine": -0.0644
+      },
+      {
+        "approach": "CLIP ViT-B/32 (Full-Frame)",
+        "centroid_inter_sim": 0.8187,
+        "loo_intra_mean": 0.8081,
+        "loo_cross_mean": 0.7602,
+        "loo_cross_max": 0.8411,
+        "loo_margin": 0.0479,
+        "loo_accuracy": 0.875,
+        "loo_passed": "28/32",
+        "cross_fp": "32/32",
+        "silhouette_cosine": 0.1245
+      },
+      {
+        "approach": "Old Fusion DINO+CLIP (Full-Frame)",
+        "centroid_inter_sim": 0.7427,
+        "loo_intra_mean": 0.6318,
+        "loo_cross_mean": 0.6354,
+        "loo_cross_max": 0.7877,
+        "loo_margin": -0.0037,
+        "loo_accuracy": 0.5312,
+        "loo_passed": "17/32",
+        "cross_fp": "18/32",
+        "silhouette_cosine": 0.0023
+      },
+      {
+        "approach": "MediaPipe 478 Tratti + Hair (29-D)",
+        "centroid_inter_sim": 0.788,
+        "loo_intra_mean": 0.809,
+        "loo_cross_mean": 0.7914,
+        "loo_cross_max": 0.9047,
+        "loo_margin": 0.0177,
+        "loo_accuracy": 0.7188,
+        "loo_passed": "23/32",
+        "cross_fp": "32/32",
+        "silhouette_cosine": 0.0538
+      },
+      {
+        "approach": "ArcFace 512-D (2-Stage Crop)",
+        "centroid_inter_sim": 0.4243,
+        "loo_intra_mean": 0.5293,
+        "loo_cross_mean": 0.3874,
+        "loo_cross_max": 0.5999,
+        "loo_margin": 0.1419,
+        "loo_accuracy": 0.9688,
+        "loo_passed": "31/32",
+        "cross_fp": "13/32",
+        "silhouette_cosine": 0.1323
+      },
+      {
+        "approach": "Face Identity 2-Stage + Gate (SoT)",
+        "centroid_inter_sim": 0.4679,
+        "loo_intra_mean": 0.5198,
+        "loo_cross_mean": 0.404,
+        "loo_cross_max": 0.5914,
+        "loo_margin": 0.1158,
+        "loo_accuracy": 0.9062,
+        "loo_passed": "29/32",
+        "cross_fp": "13/32",
+        "silhouette_cosine": 0.1334
+      },
+      {
+        "approach": "Face Identity + Mean-Centering",
+        "centroid_inter_sim": -0.2468,
+        "loo_intra_mean": 0.2858,
+        "loo_cross_mean": 0.0793,
+        "loo_cross_max": 0.1757,
+        "loo_margin": 0.2065,
+        "loo_accuracy": 0.9688,
+        "loo_passed": "31/32",
+        "cross_fp": "n/a",
+        "silhouette_cosine": 0.1334
+      }
+    ]
+  }
+}

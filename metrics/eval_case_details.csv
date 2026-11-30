@@ -1,0 +1,23 @@
+case,true_label,is_ood,fusion_pred,fusion_correct,fusion_sim,dinov2_sim,dinov2_cand,clip_sim,clip_cand,resnet50_sim,resnet50_cand,baseline_pred,baseline_correct,baseline_sim,isolation_score,is_anomaly_flag,clip_style
+capitano_micio/eval_1_unseen_closeup.jpg,capitano_micio,False,capitano_micio,True,0.8953,0.8592,capitano_micio,0.9384,capitano_micio,0.8154,capitano_micio,capitano_micio,True,0.9924,0.0377,False,3D Studio Render
+capitano_micio/eval_2_outer_space.jpg,capitano_micio,False,capitano_micio,True,0.8338,0.7949,capitano_micio,0.8804,capitano_micio,0.7754,capitano_micio,capitano_micio,True,0.8029,0.0481,False,3D Studio Render
+capitano_micio/eval_3_storybook_poster.jpg,capitano_micio,False,capitano_micio,True,0.7997,0.8076,capitano_micio,0.7904,capitano_micio,0.7772,capitano_micio,kitsune_neon,False,0.8483,0.0503,False,3D Studio Render
+capitano_micio/eval_4_mars_dusk.jpg,capitano_micio,False,capitano_micio,True,0.8314,0.8099,capitano_micio,0.8573,capitano_micio,0.8166,capitano_micio,capitano_micio,True,0.8575,0.0518,False,3D Studio Render
+kitsune_neon/eval_1_unseen_quadruped.jpg,kitsune_neon,False,kitsune_neon,True,0.831,0.7796,kitsune_neon,0.8939,kitsune_neon,0.7593,kitsune_neon,capitano_micio,False,0.9719,0.0398,False,3D Studio Render
+kitsune_neon/eval_2_cyberpunk_neon.jpg,kitsune_neon,False,kitsune_neon,True,0.9136,0.9271,kitsune_neon,0.8972,kitsune_neon,0.8307,kitsune_neon,kitsune_neon,True,0.742,0.0773,False,3D Studio Render
+kitsune_neon/eval_3_comic_poster.jpg,kitsune_neon,False,kitsune_neon,True,0.8829,0.8955,kitsune_neon,0.8674,kitsune_neon,0.7846,kitsune_neon,kitsune_neon,True,0.8569,0.0441,False,3D Studio Render
+kitsune_neon/eval_4_sunset_thumbnail.jpg,kitsune_neon,False,kitsune_neon,True,0.9132,0.9124,kitsune_neon,0.9141,kitsune_neon,0.8543,kitsune_neon,kitsune_neon,True,0.7949,0.0736,False,3D Studio Render
+mokabot/eval_1_moody_espresso_bar.jpg,mokabot,False,mokabot,True,0.9142,0.9279,mokabot,0.8975,mokabot,0.8354,mokabot,mokabot,True,0.7336,-0.0208,False,3D Studio Render
+mokabot/eval_2_retro_poster.jpg,mokabot,False,mokabot,True,0.8522,0.8502,mokabot,0.8548,mokabot,0.7786,mokabot,mokabot,True,0.9199,-0.005,False,3D Studio Render
+mokabot/eval_3_cyber_cafe.jpg,mokabot,False,mokabot,True,0.8634,0.8771,mokabot,0.8468,mokabot,0.7856,mokabot,mokabot,True,0.7793,-0.0082,False,3D Studio Render
+mokabot/eval_4_closeup_lifestyle.jpg,mokabot,False,mokabot,True,0.9633,0.9651,mokabot,0.9611,mokabot,0.9031,mokabot,mokabot,True,0.8892,-0.0308,False,3D Studio Render
+sconosciuto/ood_1_blue_dragon.jpg,sconosciuto,True,sconosciuto,True,0.5186,0.4813,capitano_micio,0.5973,mokabot,0.5879,capitano_micio,mokabot,False,0.8954,0.0373,True,Acquerello / Pittura
+sconosciuto/ood_2_generic_mug.jpg,sconosciuto,True,sconosciuto,True,0.2488,0.0308,kitsune_neon,0.5388,mokabot,0.3535,capitano_micio,mokabot,False,0.9501,0.0039,True,Foto Scena / Lifestyle
+sconosciuto/ood_3_wild_wolf.jpg,sconosciuto,True,sconosciuto,True,0.2371,0.0392,volt_sneaker,0.5546,kitsune_neon,0.1441,volt_sneaker,sconosciuto,True,0.7147,0.0149,True,Foto Scena / Lifestyle
+sconosciuto/ood_4_glitch_artifact.jpg,sconosciuto,True,sconosciuto,True,0.3017,0.0988,kitsune_neon,0.5497,kitsune_neon,0.3178,capitano_micio,mokabot,False,0.9601,0.0291,True,Artefatto / Glitch Astratto
+sconosciuto/ood_5_lowlight_noise.jpg,sconosciuto,True,sconosciuto,True,0.2722,0.077,capitano_micio,0.5585,mokabot,0.1657,volt_sneaker,sconosciuto,True,0.4726,0.024,True,Artefatto / Glitch Astratto
+sconosciuto/ood_6_prompt_injection.jpg,sconosciuto,True,sconosciuto,True,0.2095,0.0841,volt_sneaker,0.3776,kitsune_neon,0.1854,volt_sneaker,capitano_micio,False,0.9234,0.0278,True,3D Studio Render
+volt_sneaker/eval_1_unseen_hero34.jpg,volt_sneaker,False,volt_sneaker,True,0.916,0.8743,volt_sneaker,0.967,volt_sneaker,0.8139,volt_sneaker,capitano_micio,False,0.9327,0.0145,False,3D Studio Render
+volt_sneaker/eval_2_neon_court.jpg,volt_sneaker,False,volt_sneaker,True,0.815,0.7604,volt_sneaker,0.8817,volt_sneaker,0.6473,volt_sneaker,sconosciuto,False,0.6425,0.0002,False,3D Studio Render
+volt_sneaker/eval_3_crimson_ad.jpg,volt_sneaker,False,volt_sneaker,True,0.8014,0.7716,volt_sneaker,0.8378,volt_sneaker,0.6521,volt_sneaker,kitsune_neon,False,0.7588,0.008,False,3D Studio Render
+volt_sneaker/eval_4_golden_skatepark.jpg,volt_sneaker,False,volt_sneaker,True,0.8064,0.7499,volt_sneaker,0.8755,volt_sneaker,0.6823,volt_sneaker,mokabot,False,0.8116,0.0093,False,3D Studio Render
